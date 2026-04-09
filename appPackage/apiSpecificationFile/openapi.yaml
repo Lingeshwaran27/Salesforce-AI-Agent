@@ -1,0 +1,33 @@
+openapi: 3.0.0
+info:
+  title: Salesforce Agent API
+  description: API for querying Salesforce data
+  version: 1.0.0
+servers:
+  - url: ${{OPENAPI_SERVER_URL}}/api
+    description: The API server
+paths:
+  /salesforce/query:
+    post:
+      operationId: querySalesforce
+      summary: Execute SOQL query
+      description: Executes a SOQL query on Salesforce and returns results
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                query:
+                  type: string
+                  description: The SOQL query string to execute
+              required:
+                - query
+      responses:
+        '200':
+          description: Query results
+          content:
+            application/json:
+              schema:
+                type: object
